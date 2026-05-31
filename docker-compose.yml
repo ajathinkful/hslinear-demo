@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hslinear-demo
+    env_file:
+      - path: ./env/.env
+        required: false
+    ports:
+      - "8080:8080"
+    restart: on-failure

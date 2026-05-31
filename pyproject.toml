@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "hslinear-demo"
+version = "0.1.0"
+description = ""
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.136.3"
+uvicorn = "^0.48.0"
+python-dotenv = "^1.2.2"
+hubspot-api-client = "^12.0.0"
+html2text = "^2025.4.15"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+main = "app.main:main"
