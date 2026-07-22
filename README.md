@@ -2,6 +2,22 @@
 
 A standalone FastAPI service that syncs **Linear** project/issue updates with **HubSpot** deal stages. A simplified rebuild of a Linear ↔ HubSpot integration originally built for an internal company bot.
 
+## Important
+
+The milestone names, stage groups, and deal stage mappings 
+in this app are hardcoded to match a specific Linear/HubSpot 
+setup. To adapt this for a different organization you would need 
+to update:
+
+- `DealStage` enum in `deal_update_logic.py` — change to your 
+  HubSpot pipeline stage IDs
+- `Milestone` and `IssueTemplate` enums — change to match your 
+  Linear milestone names
+- `MilestoneGroups.MILESTONE_STAGE_GROUPS` — change to reflect 
+  which milestones should trigger which stage changes
+- Any custom HubSpot properties referenced (e.g. `loi_sign_date`)
+  must be created in your HubSpot account first
+
 ## What It Does
 
 Listens for webhooks from Linear and automatically updates a matching HubSpot deal.
